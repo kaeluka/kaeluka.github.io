@@ -11,7 +11,7 @@ title: Stephan Brandauer
 description: > # this means to ignore newlines until "baseurl:"
   Programming languages and types.
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "http://kaeluka.github.io" # the base hostname & protocol for your site
+url: "https://sbrandauer.com" # the base hostname & protocol for your site
 twitter_username: sbrandauer
 github_username:  kaeluka
 linkedin_username:  stephan-brandauer
@@ -19,3 +19,6 @@ instagram_username:  kaelukaphotos
 
 # Build settings
 markdown: kramdown
+
+exclude:
+  - README.md

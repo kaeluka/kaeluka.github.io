@@ -167,6 +167,17 @@ pre {
 
 
 /**
+ * Mermaid diagrams keep their natural size; wide diagrams scroll instead.
+ */
+.mermaid {
+    margin-bottom: $spacing-unit / 2;
+    overflow-x: auto;
+    text-align: center;
+}
+
+
+
+/**
  * Wrapper
  */
 .wrapper {
