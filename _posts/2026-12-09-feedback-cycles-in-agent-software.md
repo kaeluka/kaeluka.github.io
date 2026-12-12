@@ -27,10 +27,33 @@ and still be irrelevant to the task. An omitted detail can look unimportant unti
 another agent needs it.
 
 Adding more detail isn't a general solution. It might help completeness while
-working against the third criterion. The summarizer needs to learn what its
-consumers actually need.
+working against the third criterion. We could instead teach the summarizer what
+each consumer needs—but that creates a damaging coupling. Its prompt now has to
+account for every consumer, present and future. Adding a consumer means revisiting
+the summarizer and re-evaluating its output against all consumers, not just the
+new one: a change that helps one might omit something another needs or add noise
+to its input.
 
-The feedback can be very simple: **a question**.
+For a fixed set of consumers, this is a maintenance problem. For a composable
+system of agents, it is a fundamental limitation. A truly reusable summarizer
+has to assume an **open world of consumers**: agents whose tasks and requirements
+were not known when its prompt was written. There is no complete list of those
+requirements to encode, and no final round of evaluation that closes the problem.
+
+Under the quality criteria above, a static prompt producing a fixed summary
+without consumer input can **never suffice** for a truly reusable summarizer.
+Any omitted detail might be essential to a future consumer; including every
+detail instead violates the requirement to include only what that consumer will
+use. This isn't something a better prompt can fix. The missing information is
+what an unknown consumer will need.
+
+The summarizer therefore cannot be responsible for anticipating every use of its
+output. Each consumer should own its requirements and be able to request what is
+missing at the point of use. Those requirements become inputs to an interaction, rather than
+an ever-growing list embedded in the summarizer's prompt.
+
+The feedback cycle makes that possible. Its input can be very simple:
+**a question**.
 
 An evidence-checking agent might ask how large a study's sample was. A
 deployment-planning agent might ask which hardware was used. Both consume the
@@ -39,7 +62,7 @@ for different reasons.
 
 ```mermaid
 flowchart TD
-    Paper["Research paper"] --> Summary["Summary<br/>(resumable document agent)"]
+    Paper["Research paper"] --> Summary["Summarizer<br/>(can answer follow-up questions)"]
 
     Summary -->|Summary / answer| Evidence["Evidence-checking agent"]
     Summary -->|Summary / answer| Deployment["Deployment-planning agent"]
@@ -53,26 +76,7 @@ arrows show questions flowing back upstream. The consumer isn't merely rating an
 output: its question creates new work for the summarizer. What began as a
 producer-driven handoff becomes a consumer-driven investigation.
 
-## The summary is a continuation
-
-In this workflow, we pretend to hand off a summary. What we actually hand off is a
-**continuation: a resumable computation with input**.
-
-The text is the visible output so far. A downstream question resumes the
-computation that produced it, with access to the source and the context needed to
-investigate further. The question is not just feedback *about* the output; it is
-input *to* that computation.
-
-This changes what we need from the initial summary. It doesn't have to anticipate
-every possible downstream question. It can remain selective because the consumer
-has a way to ask for missing details. That doesn't relax the requirement for
-truth: resuming the computation might mean discovering that the source doesn't
-answer the question.
-
-The handoff is therefore more than a string. It includes a way to continue the
-work, and the consumer controls when and why that work resumes.
-
-## Many consumers, whose continuation?
+## Should consumers learn from each other?
 
 This gets more interesting when several agents share a summary. What counts as
 complete or relevant is now different for each consumer. The hardware details
@@ -80,7 +84,7 @@ might be essential to deployment planning and unnecessary to another analysis.
 
 There are at least two valid ways to handle this:
 
-- **Separate consumers.** Give each consumer its own continuation. Its questions
+- **Separate consumers.** Give each consumer its own conversation. Its questions
   specialize its view of the document without introducing other consumers'
   concerns into that conversation.
 - **Let consumers learn from each other.** Let questions and discoveries feed
@@ -93,6 +97,6 @@ have to decide whether we want clean separation or cross-consumer learning. The
 same apparent fan-out in a DAG can hide either implementation.
 
 A feedback cycle is thus not merely a mechanism for improving an artifact. It
-lets consumers drive upstream computation. Once a summary becomes resumable,
-choosing who can resume it—and what gets shared when they do—is part of designing
-the workflow's control structure.
+lets consumers direct further work upstream. Choosing who can ask follow-up
+questions—and who sees the answers—is part of deciding how the agents work
+together.
