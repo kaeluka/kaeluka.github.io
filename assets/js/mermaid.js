@@ -32,6 +32,18 @@ if (blocks.length) {
 
       try {
         await mermaid.run({ nodes: [diagram] });
+        diagram.setAttribute('role', 'region');
+        const updateOverflow = () => {
+          const overflows = diagram.scrollWidth > diagram.clientWidth + 1;
+          diagram.dataset.overflow = String(overflows);
+          diagram.setAttribute('aria-label', overflows
+            ? 'Diagram; scroll horizontally to see all of it'
+            : 'Diagram');
+          if (overflows) diagram.setAttribute('tabindex', '0');
+          else diagram.removeAttribute('tabindex');
+        };
+        new ResizeObserver(updateOverflow).observe(diagram);
+        updateOverflow();
       } catch (error) {
         // Keep malformed diagrams readable without breaking subsequent ones.
         diagram.replaceWith(original);

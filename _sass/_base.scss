@@ -143,7 +143,7 @@ blockquote {
  */
 pre,
 code {
-    font-size: 15px;
+    font-size: 16px;
     border: 1px solid $grey-color-light;
     border-radius: 3px;
     background-color: #eef;
@@ -172,7 +172,29 @@ pre {
 .mermaid {
     margin-bottom: $spacing-unit / 2;
     overflow-x: auto;
-    text-align: center;
+
+    &[data-overflow="true"]::before {
+        content: "Scroll horizontally to explore the diagram →";
+        display: block;
+        position: sticky;
+        left: 0;
+        width: fit-content;
+        max-width: 100%;
+        margin-bottom: $spacing-unit / 3;
+        font-size: $small-font-size;
+        color: $grey-color-dark;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $brand-color;
+        outline-offset: 3px;
+    }
+
+    > svg {
+        display: block;
+        // Center diagrams that fit; keep the left edge reachable when scrolling.
+        margin: 0 auto;
+    }
 }
 
 
@@ -181,8 +203,9 @@ pre {
  * Wrapper
  */
 .wrapper {
-    max-width: -webkit-calc(#{$content-width} - (#{$spacing-unit} * 2));
-    max-width:         calc(#{$content-width} - (#{$spacing-unit} * 2));
+    box-sizing: border-box;
+    width: 100%;
+    max-width: $content-width;
     margin-right: auto;
     margin-left: auto;
     padding-right: $spacing-unit;
@@ -190,8 +213,6 @@ pre {
     @extend %clearfix;
 
     @include media-query($on-laptop) {
-        max-width: -webkit-calc(#{$content-width} - (#{$spacing-unit}));
-        max-width:         calc(#{$content-width} - (#{$spacing-unit}));
         padding-right: $spacing-unit / 2;
         padding-left: $spacing-unit / 2;
     }

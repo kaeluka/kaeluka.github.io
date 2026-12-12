@@ -8,10 +8,10 @@
 // Our variables
 $base-font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif; //Georgia, "Times New Roman", Times, serif; //"Helvetica Neue", Helvetica, Arial, sans-serif;
 $header-font-family: Arial, "Helvetica Neue", Helvetica, Arial, sans-serif;
-$base-font-size:   16px;
+$base-font-size:   18px;
 $base-font-weight: 400;
 $small-font-size:  $base-font-size * 0.875;
-$base-line-height: 1.5;
+$base-line-height: 1.6;
 
 $spacing-unit:     30px;
 
@@ -23,8 +23,9 @@ $grey-color:       #828282;
 $grey-color-light: lighten($grey-color, 40%);
 $grey-color-dark:  darken($grey-color, 25%);
 
-// Width of the content area
-$content-width:    600px;
+// Wide canvas for figures, with a separate readable measure for prose.
+$content-width:    1160px; // 1100px of content plus desktop gutters.
+$reading-width:    70ch;
 
 $on-palm:          600px;
 $on-laptop:        800px;
